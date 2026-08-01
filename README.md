@@ -1,5 +1,13 @@
 # 🎬 Film Geek Website
 
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![Flask](https://img.shields.io/badge/Flask-Web%20Framework-black?logo=flask)
+![SQLite](https://img.shields.io/badge/SQLite-Database-blue?logo=sqlite)
+![HTML5](https://img.shields.io/badge/HTML5-Frontend-orange?logo=html5)
+![CSS3](https://img.shields.io/badge/CSS3-Frontend-blue?logo=css3)
+![JavaScript](https://img.shields.io/badge/JavaScript-Language-yellow?logo=javascript)
+![CS50](https://img.shields.io/badge/CS50-Final%20Project-red?logo=harvard)
+
 Film Geek is a movie discovery website created as the final project for the CS50 course.  
 The idea behind this project comes from a common situation: wanting to watch a movie but not knowing which one to choose.
 
