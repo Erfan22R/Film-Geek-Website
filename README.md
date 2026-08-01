@@ -52,12 +52,15 @@ This project helped me improve my skills in:
 
 Film-Geek-Website/
 │
-├── static/ # CSS files and images
-├── templates/ # HTML templates
-├── app.py # Flask backend application
-├── create_sql.py # Database creation script
-└── movies.db # SQLite database
-
+├── static/ # Contains CSS files, images, and other static assets
+│
+├── templates/ # Contains HTML templates for different pages
+│
+├── app.py # Main Flask application and backend logic
+│
+├── create_sql.py # Script used to create and populate the database
+│
+└── movies.db # SQLite database containing movie information
 
 ## 🚀 Future Improvements
 
