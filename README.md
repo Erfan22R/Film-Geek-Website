@@ -69,8 +69,6 @@ Film-Geek-Website/
 
 ## 💡 Possible Improvements
 
-Planned improvements include:
-
 - Personalized movie recommendations
 - User reviews and ratings
 - User watchlists
