@@ -1,5 +1,4 @@
 # 🎬 Film Geek Website
-
 ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
 ![Flask](https://img.shields.io/badge/Flask-Web%20Framework-black?logo=flask)
 ![SQLite](https://img.shields.io/badge/SQLite-Database-blue?logo=sqlite)
