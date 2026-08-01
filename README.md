@@ -1,55 +1,77 @@
-# Film Geek Website
+# 🎬 Film Geek Website
 
-## Description
-Hello, my name is Mohammad Erfan Ranjbarkohan.  
-For my final project in the CS50 course, I created a website called **Film Geek**, designed to help users find movies that match their preferences.
+Film Geek is a movie discovery website created as the final project for the CS50 course.  
+The idea behind this project comes from a common situation: wanting to watch a movie but not knowing which one to choose.
 
-The idea comes from a common situation: wanting to watch a movie but not knowing which one.  
-The website provides an easy way to search for movies based on:
+The website helps users discover movies that match their preferences by providing an easy-to-use search system with multiple optional filters, including genre, director, actors, production year, and IMDb rating.
 
+## ✨ Features
+
+Users can search for movies using multiple optional filters:
+
+- 🎭 Genre
+- 🎬 Director name
+- 👤 Actor name
+- 📅 Production year range
+- ⭐ Minimum IMDb rating
+
+After searching, users can view a list of matching movies including:
+
+- Movie poster
+- Title
+- Link to detailed information
+
+The details page provides additional information such as:
+
+- Director
+- Cast
 - Genre
-- Director’s name
-- Actor’s name
-- Production time range
-- Minimum IMDb rating
+- IMDb rating
 
-All filters are optional. After submitting the form, a list of matching movies is displayed, each showing:
+## 🛠️ Technologies
 
-- A thumbnail image
-- The movie’s name
-- A link to more details
+- Python
+- Flask
+- SQLite
+- HTML5
+- CSS3
+- JavaScript
 
-Clicking on a movie brings up full details including director, cast, genre, and rating.
+## ⚙️ Development Process
 
-## Development Process
-Initially, I faced limitations accessing IMDb’s full database due to cost and complexity.  
-As a solution, I gathered data from IMDb’s **Top 250 Movies** list using a Python script and stored it in a **SQLite** database.
+Due to the limitations of accessing IMDb's complete database, I collected data from IMDb's Top 250 Movies list using a Python script and stored it in a SQLite database.
 
-This project helped me improve in:
+This project helped me improve my skills in:
 
-- Database design and queries
+- Database design and SQL queries
+- Backend development with Flask
 - API usage
-- Web development using Flask (Python)
-- HTML and CSS frontend design
+- Frontend development with HTML and CSS
 
-## Project Structure
+## 📁 Project Structure
 
-- **static/**: Contains CSS files and images.
-- **templates/**: Includes HTML templates like `layout.html`, `index.html`, `results.html`, and `details.html`.
-- **app.py**: Backend Flask application handling routes and logic.
-- **create_sql.py**: Script to build and populate the database.
-- **movies.db**: SQLite database with movie details.
+Film-Geek-Website/
+│
+├── static/ # CSS files and images
+├── templates/ # HTML templates
+├── app.py # Flask backend application
+├── create_sql.py # Database creation script
+└── movies.db # SQLite database
 
-## Challenges and Future Plans
-One major challenge was designing the search functionality to allow multiple optional filters efficiently.  
-I also learned to structure the project modularly to improve development and maintenance.
 
-In the future, I plan to expand Film Geek by:
+## 🚀 Future Improvements
 
-- Adding personalized movie recommendations
-- Implementing user reviews
-- Creating user-specific watchlists
+Planned improvements include:
+
+- Personalized movie recommendations
+- User reviews and ratings
+- User watchlists
+- Advanced filtering options
+
+## 👨‍💻 Author
+
+**Mohammad Erfan Ranjbarkohan**
 
 ---
 
-**Film Geek** represents the skills I gained during CS50 and is a real-world demonstration of my interest in programming, databases, and web development.
+Film Geek demonstrates my interest in web development, databases, and building practical software solutions.
