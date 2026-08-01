@@ -67,7 +67,7 @@ Film-Geek-Website/
 └── movies.db # SQLite database
 ```
 
-## 🚀 Future Improvements
+## 💡 Possible Improvements
 
 Planned improvements include:
 
