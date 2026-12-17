@@ -7,33 +7,29 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-Language-yellow?logo=javascript)
 ![CS50](https://img.shields.io/badge/CS50-Final%20Project-red?logo=harvard)
 
-Film Geek is a movie discovery website created as the final project for the CS50 course.  
-The idea behind this project comes from a common situation: wanting to watch a movie but not knowing which one to choose.
+# 🎬 Film Geek
 
-The website helps users discover movies that match their preferences by providing an easy-to-use search system with multiple optional filters, including genre, director, actors, production year, and IMDb rating.
+**Film Geek** is a movie discovery website developed as the final project for CS50x. It helps users discover movies based on their preferences through a simple search system and an interactive filtering experience.
 
 ## ✨ Features
 
-Users can search for movies using multiple optional filters:
+- Search movies using multiple optional filters.
+- Filter by genre, director, and actor.
+- Set a minimum IMDb rating.
+- Filter movies by a release year range.
+- Validate year inputs to prevent invalid values.
+- Browse matching movies through a visual poster-based layout.
+- View detailed movie information, including cast, director, genre, and IMDb rating.
 
-- 🎭 Genre
-- 🎬 Director name
-- 👤 Actor name
-- 📅 Production year range
-- ⭐ Minimum IMDb rating
+## 🎨 UI & Design
 
-After searching, users can view a list of matching movies including:
+The website features a modern **Cinematic Dark** interface, designed to provide a clean and immersive movie discovery experience.
 
-- Movie poster
-- Title
-- Link to detailed information
-
-The details page provides additional information such as:
-
-- Director
-- Cast
-- Genre
-- IMDb rating
+- Dark visual theme with orange accents.
+- Responsive movie cards featuring full-background posters.
+- Compact horizontal filter bar.
+- Clean navigation and search interface.
+- Responsive layout for different screen sizes.
 
 ## 🛠️ Technologies
 
@@ -44,40 +40,48 @@ The details page provides additional information such as:
 - CSS3
 - JavaScript
 
-## ⚙️ Development Process
-
-Due to the limitations of accessing IMDb's complete database, I collected data from IMDb's Top 250 Movies list using a Python script and stored it in a SQLite database.
-
-This project helped me improve my skills in:
-
-- Database design and SQL queries
-- Backend development with Flask
-- API usage
-- Frontend development with HTML and CSS
-
 ## 📁 Project Structure
 
 ```text
 Film-Geek-Website/
 │
-├── static/ # CSS files and images
-├── templates/ # HTML templates
-├── app.py # Flask backend application
-├── create_sql.py # Database creation script
-└── movies.db # SQLite database
+├── static/          # CSS files and images
+├── templates/       # HTML templates
+├── app.py           # Flask backend application
+├── create_sql.py    # Database creation script
+├── movies.db        # SQLite database
+└── README.md
 ```
 
-## 💡 Possible Improvements
+## ⚙️ Installation & Setup
 
-- Personalized movie recommendations
-- User reviews and ratings
-- User watchlists
-- Advanced filtering options
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Erfan22R/Film-Geek-Website.git
+cd Film-Geek-Website
+```
+
+2. Install Flask:
+
+```bash
+pip install flask
+```
+
+3. Run the application:
+
+```bash
+python app.py
+```
+
+4. Open the local address displayed in your terminal.
 
 ## 👨‍💻 Author
 
 **Mohammad Erfan Ranjbarkohan**
 
+Computer Engineering Student
+
 ---
 
-Film Geek demonstrates my interest in web development, databases, and building practical software solutions.
+Film Geek is an ongoing project focused on movie discovery, web development, database management, and practical software design.
