@@ -1,30 +1,38 @@
 {% extends 'layout.html' %}
+{% block title %}Search Results | Film Geek{% endblock %}
+{% block body_class %}results{% endblock %}
+
 {% block content %}
-<body class="results">
-    <header>
-        <h1><a href="/">Film Geek</a></h1>
-        <!-- <div id="mySidenav" class="sidenav">
-            <a href="/">Home</a>
-            <a href="/login">Login</a>
-            <a href="/signup">Sign Up</a>
-        </div> -->
-    </header>
-    <main>
-        <h1>Search Results</h1>
-        <div class="container">
-            {% for movie in results %}
-            <div style="width: 200px; text-align: center;">
-                <a href="/movie/{{ movie['imdbID'] }}">
-                    <img src="{{ movie['Poster'] }}" alt="{{ movie['Title'] }}" style="width: 100%; height: auto;">
-                    <h3>{{ movie['Title'] }}</h3>
-                </a>
-            </div>
-            {% endfor %}
+    <section class="results-section" aria-labelledby="results-title">
+        <div class="results-filter-panel">
+            {% include '_filter_panel.html' %}
         </div>
-        <Button type="submit"><a href="/">Back to Search</a></Button>
-    </main>
-    <footer>
-        <p>© 2024 Film Geek</p>
-    </footer>
-</body>
+        {% if validation_error %}
+            <p class="server-validation-error" role="alert">{{ validation_error }}</p>
+        {% else %}
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">The screening room</p>
+                    <h1 id="results-title">Search results</h1>
+                </div>
+                <span class="result-count">{{ results|length }} films</span>
+            </div>
+            <div class="movie-grid">
+                {% for movie in results %}
+                <a class="movie-card" href="{{ url_for('movie_details', imdbID=movie['imdbID']) }}" aria-label="View details for {{ movie['Title'] }}">
+                    <img class="movie-card-poster" src="{{ movie['Poster'] }}" alt="" loading="lazy" onerror="this.hidden = true">
+                    <span class="movie-card-shade" aria-hidden="true"></span>
+                    <span class="movie-card-content">
+                        <span class="movie-card-genre">{{ movie['Genre'] }}</span>
+                        <span class="movie-card-title">{{ movie['Title'] }}</span>
+                        <span class="movie-card-meta">
+                            <span>{{ movie['Year'] }}</span>
+                            <span class="movie-rating"><span aria-hidden="true">★</span> {{ movie['imdbRating'] }}</span>
+                        </span>
+                    </span>
+                </a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
 {% endblock %}

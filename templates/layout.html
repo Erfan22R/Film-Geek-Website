@@ -3,10 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Film Geek</title>
-    <link rel="stylesheet" href="{{url_for('static',filename='styles.css')}}">
+    <title>{% block title %}Film Geek{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
-{% block content %}
-
-{% endblock %}
+<body class="{% block body_class %}{% endblock %}">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="Film Geek home">
+                <span class="brand-mark" aria-hidden="true">FG</span>
+                <span>Film Geek</span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a class="{% block home_active %}{% endblock %}" href="{{ url_for('home') }}">Home</a>
+            </nav>
+        </div>
+    </header>
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer" id="site-footer">
+        <p>© 2024 Film Geek</p>
+    </footer>
+</body>
 </html>

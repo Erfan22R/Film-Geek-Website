@@ -1,45 +1,35 @@
 {% extends 'layout.html' %}
 
+{% block title %}{{ movie['Title'] }} | Film Geek{% endblock %}
+{% block body_class %}details{% endblock %}
+
 {% block content %}
-<body class="details">
-    <header>
-        <h1><a href="/">Film Geek</a></h1>
-        <!-- <div id="mySidenav" class="sidenav">
-            <a href="/">Home</a>
-            <a href="/login">Login</a>
-            <a href="/signup">Sign Up</a>
-        </div> -->
-    </header>
-    <main>
-        <h1>{{ movie['Title'] }}({{ movie['Year'] }})</h1>
+    <article class="detail-page">
+        <a class="text-link" href="{{ url_for('home') }}#search">← Back to discovery</a>
+        <h1 class="detail-title">{{ movie['Title'] }} <span>({{ movie['Year'] }})</span></h1>
         <div class="movie-details">
             <div class="movie-poster">
-                <img src="{{ movie['Poster'] }}" alt="{{ movie['Title'] }}">
+                <img src="{{ movie['Poster'] }}" alt="Poster for {{ movie['Title'] }}">
             </div>
             <div class="movie-info">
                 <ul>
-                    <li><p><strong>Genre:</strong> {{ movie['Genre'] }}</p></li>
-                    <li><p><strong>Director:</strong> {{ movie['Director'] }}</p></li>
-                    <li><p><strong>Writer:</strong> {{ movie['Writer'] }}</p></li>
-                    <li><p><strong>Actors:</strong> {{ movie['Actors'] }}</p></li>
-                    <li><p><strong>Language:</strong> {{ movie['Language'] }}</p></li>
-                    <li><p><strong>Country:</strong> {{ movie['Country'] }}</p></li>
-                    <li><p><strong>Awards:</strong> {{ movie['Awards'] }}</p></li>
-                    <li><p><strong>IMDb Rating:</strong> {{ movie['imdbRating'] }}</p></li>
-                    <li><p><strong>imdbVotes:</strong> {{ movie['imdbVotes'] }}</p></li>
-                    <li><p><strong>Box Office:</strong> {{ movie['BoxOffice'] }}</p></li>
-                    <li><p><strong>Rated:</strong> {{ movie['Rated'] }}</p></li>
-                    <li><p><strong>Released:</strong> {{ movie['Released'] }}</p></li>
-                    <li><p><strong>Runtime:</strong> {{ movie['Runtime'] }}</p></li>
-                    <li><p><strong>Metascore:</strong> {{ movie['Metascore'] }}</p></li>
+                    <li><strong>Genre</strong><span>{{ movie['Genre'] }}</span></li>
+                    <li><strong>Director</strong><span>{{ movie['Director'] }}</span></li>
+                    <li><strong>Writer</strong><span>{{ movie['Writer'] }}</span></li>
+                    <li><strong>Actors</strong><span>{{ movie['Actors'] }}</span></li>
+                    <li><strong>Language</strong><span>{{ movie['Language'] }}</span></li>
+                    <li><strong>Country</strong><span>{{ movie['Country'] }}</span></li>
+                    <li><strong>Awards</strong><span>{{ movie['Awards'] }}</span></li>
+                    <li><strong>IMDb rating</strong><span>{{ movie['imdbRating'] }}</span></li>
+                    <li><strong>IMDb votes</strong><span>{{ movie['imdbVotes'] }}</span></li>
+                    <li><strong>Box office</strong><span>{{ movie['BoxOffice'] }}</span></li>
+                    <li><strong>Rated</strong><span>{{ movie['Rated'] }}</span></li>
+                    <li><strong>Released</strong><span>{{ movie['Released'] }}</span></li>
+                    <li><strong>Runtime</strong><span>{{ movie['Runtime'] }}</span></li>
+                    <li><strong>Metascore</strong><span>{{ movie['Metascore'] }}</span></li>
                 </ul>
-                <p><strong>Plot:</strong> {{ movie['Plot'] }}</p>
+                <p class="movie-plot"><strong>Plot</strong>{{ movie['Plot'] }}</p>
             </div>
         </div>
-        <Button type="submit"><a href="/search">Back to Results</a></Button>
-    </main>
-    <footer>
-        <p>© 2024 Film Geek</p>
-    </footer>
-</body>
+    </article>
 {% endblock %}

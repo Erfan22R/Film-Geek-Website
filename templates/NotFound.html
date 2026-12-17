@@ -1,21 +1,18 @@
 {% extends 'layout.html' %}
 
+{% block title %}No Results | Film Geek{% endblock %}
+{% block body_class %}not-found{% endblock %}
+
 {% block content %}
-<body class="NotFound">
-    <header>
-        <h1><a href="/">Film Geek</a></h1>
-        <!-- <div id="mySidenav" class="sidenav">
-            <a href="/">Home</a>
-            <a href="/login">Login</a>
-            <a href="/signup">Sign Up</a>
-        </div> -->
-    </header>
-    <main>
-        <Button type="submit" class="BackHome"><a href="/">Back to Home</a></Button>
-    </main>
-    <footer>
-        <p>© 2024 Film Geek</p>
-    </footer>
-</body>
+    <section class="results-section no-results-section" aria-label="No search results">
+        <div class="results-filter-panel">
+            {% include '_filter_panel.html' %}
+        </div>
+        <div class="empty-state">
+            <p class="eyebrow">Nothing on this reel</p>
+            <h1>No films found.</h1>
+            <p class="empty-state-copy">Try again with a different combination of filters.</p>
+        </div>
+    </section>
 {% endblock %}
 

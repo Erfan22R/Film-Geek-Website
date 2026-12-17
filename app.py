@@ -1,7 +1,12 @@
 from flask import Flask, render_template, request, redirect, url_for, session
+from datetime import date
 import sqlite3
 
 app = Flask(__name__)
+
+@app.context_processor
+def inject_current_year():
+    return {"current_year": date.today().year}
 
 def get_db_connection():
     conn = sqlite3.connect('movies.db')
@@ -20,6 +25,36 @@ def search():
     start_year = request.args.get('start_year', '').strip()
     end_year = request.args.get('end_year', '').strip()
     min_rating = request.args.get('min_rating', '').strip()
+
+    current_year = date.today().year
+    year_error = None
+    parsed_years = {}
+
+    for field, label in (("start_year", "From Year"), ("end_year", "To Year")):
+        value = request.args.get(field, '').strip()
+        if not value:
+            parsed_years[field] = None
+        elif not value.isascii() or not value.isdigit():
+            year_error = f"{label} must be a whole number."
+            break
+        elif len(value) > 4 or not 1888 <= int(value) <= current_year:
+            year_error = f"{label} must be between 1888 and {current_year}."
+            break
+        else:
+            parsed_years[field] = int(value)
+
+    if not year_error:
+        start_value = parsed_years.get("start_year")
+        end_value = parsed_years.get("end_year")
+        if start_value is not None and end_value is not None and start_value > end_value:
+            year_error = "From Year cannot be after To Year."
+
+    if year_error:
+        return render_template(
+            'results.html',
+            results=[],
+            validation_error=year_error,
+        ), 400
 
     query = "SELECT * FROM movies WHERE 1=1"
     params = []

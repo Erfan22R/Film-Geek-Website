@@ -1,0 +1,129 @@
+<form class="filter-panel{% if request.endpoint == 'search' %} compact-filter-panel{% endif %}" method="GET" action="{{ url_for('search') }}" id="search">
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">Your next screening</p>
+            <h2>Search the collection</h2>
+        </div>
+        <span class="panel-mark" aria-hidden="true">01</span>
+    </div>
+    <div class="filter-grid">
+        <div class="filter-field">
+            <label for="genre">Genre</label>
+            <select id="genre" name="genre">
+                <option value="" {{ 'selected' if request.args.get('genre', '') == '' else '' }}>Any genre</option>
+                <option value="Action" {{ 'selected' if request.args.get('genre') == 'Action' else '' }}>Action</option>
+                <option value="Adventure" {{ 'selected' if request.args.get('genre') == 'Adventure' else '' }}>Adventure</option>
+                <option value="Comedy" {{ 'selected' if request.args.get('genre') == 'Comedy' else '' }}>Comedy</option>
+                <option value="Drama" {{ 'selected' if request.args.get('genre') == 'Drama' else '' }}>Drama</option>
+                <option value="Horror" {{ 'selected' if request.args.get('genre') == 'Horror' else '' }}>Horror</option>
+                <option value="War" {{ 'selected' if request.args.get('genre') == 'War' else '' }}>War</option>
+                <option value="Music" {{ 'selected' if request.args.get('genre') == 'Music' else '' }}>Music</option>
+                <option value="Western" {{ 'selected' if request.args.get('genre') == 'Western' else '' }}>Western</option>
+                <option value="Thriller" {{ 'selected' if request.args.get('genre') == 'Thriller' else '' }}>Thriller</option>
+                <option value="History" {{ 'selected' if request.args.get('genre') == 'History' else '' }}>History</option>
+                <option value="Romance" {{ 'selected' if request.args.get('genre') == 'Romance' else '' }}>Romance</option>
+                <option value="Animation" {{ 'selected' if request.args.get('genre') == 'Animation' else '' }}>Animation</option>
+                <option value="Fantasy" {{ 'selected' if request.args.get('genre') == 'Fantasy' else '' }}>Fantasy</option>
+                <option value="Family" {{ 'selected' if request.args.get('genre') == 'Family' else '' }}>Family</option>
+                <option value="Crime" {{ 'selected' if request.args.get('genre') == 'Crime' else '' }}>Crime</option>
+                <option value="Film-Noir" {{ 'selected' if request.args.get('genre') == 'Film-Noir' else '' }}>Film-Noir</option>
+                <option value="Biography" {{ 'selected' if request.args.get('genre') == 'Biography' else '' }}>Biography</option>
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="director">Director</label>
+            <input type="text" id="director" name="director" placeholder="{{ 'Director' if request.endpoint == 'search' else 'e.g. Christopher Nolan' }}" value="{{ request.args.get('director', '') }}">
+        </div>
+        <div class="filter-field">
+            <label for="actor">Actor</label>
+            <input type="text" id="actor" name="actor" placeholder="{{ 'Actor' if request.endpoint == 'search' else 'e.g. Meryl Streep' }}" value="{{ request.args.get('actor', '') }}">
+        </div>
+        <div class="filter-field">
+            <label for="start_year">From year</label>
+            <input type="number" id="start_year" name="start_year" min="1888" max="{{ current_year }}" step="1" placeholder="{{ 'From year' if request.endpoint == 'search' else '1927' }}" value="{{ request.args.get('start_year', '') }}">
+        </div>
+        <div class="filter-field">
+            <label for="end_year">To year</label>
+            <input type="number" id="end_year" name="end_year" min="1888" max="{{ current_year }}" step="1" placeholder="{{ 'To year' if request.endpoint == 'search' else '2025' }}" value="{{ request.args.get('end_year', '') }}">
+        </div>
+        <div class="filter-field">
+            <label for="min_rating">Minimum IMDb rating</label>
+            <input type="number" id="min_rating" name="min_rating" step="0.1" min="0" max="10" placeholder="{{ 'Min IMDb' if request.endpoint == 'search' else '0 to 10' }}" value="{{ request.args.get('min_rating', '') }}">
+        </div>
+    </div>
+    <button type="submit" class="search-button" id="Search_button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <span>Find films</span>
+    </button>
+    <p class="year-validation-error" id="year-validation-error" role="alert" aria-live="polite" hidden></p>
+</form>
+
+<script>
+    (() => {
+        const form = document.getElementById('search');
+        const fromYear = form.querySelector('#start_year');
+        const toYear = form.querySelector('#end_year');
+        const errorMessage = form.querySelector('#year-validation-error');
+        const yearInputs = [fromYear, toYear];
+        const digitsOnly = /^[0-9]+$/;
+
+        function validateYears() {
+            yearInputs.forEach((input) => input.setCustomValidity(''));
+
+            for (const input of yearInputs) {
+                if (input.validity.badInput || (input.value && !digitsOnly.test(input.value))) {
+                    const message = 'Enter a whole-number year.';
+                    input.setCustomValidity(message);
+                    return { input, message };
+                }
+
+                if (input.value && !input.validity.valid) {
+                    const message = `Year must be between 1888 and ${input.max}.`;
+                    input.setCustomValidity(message);
+                    return { input, message };
+                }
+            }
+
+            if (fromYear.value && toYear.value && Number(fromYear.value) > Number(toYear.value)) {
+                const message = 'From Year cannot be after To Year.';
+                fromYear.setCustomValidity(message);
+                return { input: fromYear, message };
+            }
+
+            return null;
+        }
+
+        form.addEventListener('invalid', (event) => {
+            if (!yearInputs.includes(event.target)) {
+                return;
+            }
+
+            const validationError = validateYears();
+            if (validationError) {
+                event.preventDefault();
+                errorMessage.textContent = validationError.message;
+                errorMessage.hidden = false;
+            }
+        }, true);
+
+        form.addEventListener('submit', (event) => {
+            const validationError = validateYears();
+            if (validationError) {
+                event.preventDefault();
+                errorMessage.textContent = validationError.message;
+                errorMessage.hidden = false;
+                validationError.input.reportValidity();
+            }
+        });
+
+        yearInputs.forEach((input) => {
+            input.addEventListener('input', () => {
+                if (!errorMessage.hidden) {
+                    const validationError = validateYears();
+                    errorMessage.textContent = validationError?.message || '';
+                    errorMessage.hidden = !validationError;
+                }
+            });
+        });
+    })();
+</script>
