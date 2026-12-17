@@ -56,6 +56,7 @@ The website features a modern **Cinematic Dark** interface, designed to provide 
 ```text
 Film-Geek-Website/
 │
+├── screenshots
 ├── static/          # CSS files and images
 ├── templates/       # HTML templates
 ├── app.py           # Flask backend application
