@@ -11,6 +11,17 @@
 
 **Film Geek** is a movie discovery website developed as the final project for CS50x. It helps users discover movies based on their preferences through a simple search system and an interactive filtering experience.
 
+## Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Search Results
+![Search Results](screenshots/Search_results.png)
+
+### Movie Details
+![Movie Details](screenshots/details.png)
+
 ## ✨ Features
 
 - Search movies using multiple optional filters.
